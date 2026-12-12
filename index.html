@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سما للطيران — طير أحلى</title>
+<meta name="description" content="سما للطيران — تجربة موقع كأنها فيلم واحد وأنت بتنزل بالصفحة: من الشباك، للطيارة، لكرسيك، لحد إيطاليا.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" aria-label="سما للطيران">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 3c3.2 6.1 8.7 9.6 8.7 15.3 0 5.1-3.9 8.9-8.7 8.9s-8.7-3.8-8.7-8.9C11.3 12.6 16.8 9.1 20 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 26.5c4.6-2.4 9.2-2.4 14 0s9.4 2.4 14 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 33c4.6-2.4 9.2-2.4 14 0s9.4 2.4 14 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+    </span>
+    <span class="brand__word">سما</span>
+  </a>
+
+  <nav class="nav__links" aria-label="التنقل">
+    <a href="#booking">احجز</a>
+    <a href="#cutaway">التجربة</a>
+    <a href="#cabins">الدرجات</a>
+    <a href="#booking">رايحين فين</a>
+    <a href="#booked">حجزي</a>
+  </nav>
+
+  <div class="nav__end">
+    <button class="sound" id="sound" type="button" aria-pressed="false">
+      <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound__label" id="soundLabel">الصوت مقفول</span>
+    </button>
+    <a class="btn btn--red btn--sm" href="#booking">احجز رحلة</a>
+  </div>
+</header>
+
+<aside class="rail" aria-hidden="true">
+  <ol id="railList">
+    <li data-ch="hero"><span>الشباك</span></li>
+    <li data-ch="flypast"><span>الطيارة</span></li>
+    <li data-ch="cutaway"><span>من فوق</span></li>
+    <li data-ch="booking"><span>الحجز</span></li>
+    <li data-ch="seatmap"><span>الكرسي</span></li>
+    <li data-ch="welcome"><span>أهلاً</span></li>
+    <li data-ch="yourseat"><span>كرسيك</span></li>
+    <li data-ch="yourview"><span>شاشتك</span></li>
+    <li data-ch="cabins"><span>الدرجات</span></li>
+    <li data-ch="booked"><span>الحجز</span></li>
+    <li data-ch="finale"><span>الوصول</span></li>
+  </ol>
+</aside>
+
+<main>
+  <section class="scene scene--hero" id="hero" data-scene>
+    <div class="hero__window" aria-hidden="true">
+      <div class="hero__sky"><img src="img/sky.jpg" alt="" width="1600" height="900"></div>
+      <div class="hero__shade"></div>
+      <div class="hero__glass"></div>
+    </div>
+
+    <div class="scene__inner hero__inner">
+      <p class="eyebrow reveal">سما للطيران <span class="dot">·</span> إيرباص A380</p>
+      <h1 class="display display--xl reveal">طير<br>أحلى.</h1>
+      <p class="lede reveal">العالم كله مستنيك<br>برّه الشباك.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn--red" href="#booking">احجز رحلة</a>
+        <a class="btn btn--ghost" href="#welcome">خد جولة</a>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <span class="mono">الارتفاع <b id="alt">٣٥٬٠٠٠</b> قدم</span>
+      <span class="mono dim">كله زي ما هو في الهوا</span>
+    </div>
+  </section>
+
+  <section class="scene scene--flypast" id="flypast" data-scene>
+    <div class="flypast__img"><img src="img/plane.jpg" alt="إيرباص A380 فوق السحاب" width="1600" height="900"></div>
+    <div class="flypast__mark" aria-hidden="true">سما</div>
+    <div class="scene__inner flypast__inner">
+      <p class="eyebrow reveal">إيرباص A380 <span class="dot">·</span> أول طيارة بشباكين دورين</p>
+    </div>
+  </section>
+
+  <section class="scene scene--cutaway" id="cutaway" data-scene>
+    <div class="scene__inner">
+      <p class="eyebrow reveal">الطيارة من جوّه</p>
+      <h2 class="display display--lg reveal">شوف بيتك<br>الجديد من فوق.</h2>
+    </div>
+    <div class="cutaway reveal" id="cutawayBody" aria-hidden="true">
+      <div class="cutaway__fuselage">
+        <div class="cutaway__cabin" id="cutawayCabin"></div>
+      </div>
+      <div class="cutaway__wing cutaway__wing--top"></div>
+      <div class="cutaway__tail"></div>
+      <div class="cutaway__nose"></div>
+      <div class="cutaway__wing cutaway__wing--bottom"></div>
+      <span class="cutaway__tag cutaway__tag--first">الأولى</span>
+      <span class="cutaway__tag cutaway__tag--biz">رجال الأعمال</span>
+      <span class="cutaway__tag cutaway__tag--eco">الاقتصادية</span>
+    </div>
+  </section>
+
+  <section class="scene scene--booking" id="booking" data-scene>
+    <div class="scene__inner booking__inner">
+      <p class="eyebrow reveal">الخطوة ١</p>
+      <h2 class="display display--lg reveal">رايح فين؟</h2>
+
+      <div class="route reveal">
+        <div class="route__end">
+          <span class="route__code">CAI</span>
+          <span class="route__city">القاهرة</span>
+        </div>
+        <div class="route__line" aria-hidden="true"><span class="route__plane">✈</span></div>
+        <div class="route__end route__end--to">
+          <span class="route__code">VCE</span>
+          <span class="route__city">فينيسيا</span>
+        </div>
+      </div>
+
+      <div class="chips reveal" id="dates" role="group" aria-label="التاريخ">
+        <button class="chip" type="button" data-date="١٨ ديسمبر">١٨ ديسمبر</button>
+        <button class="chip is-on" type="button" data-date="٢٠ ديسمبر">٢٠ ديسمبر</button>
+        <button class="chip" type="button" data-date="٢٢ ديسمبر">٢٢ ديسمبر</button>
+      </div>
+
+      <div class="chips reveal" id="cabinsPick" role="group" aria-label="الدرجة">
+        <button class="chip is-on" type="button" data-cabin="الاقتصادية" data-price="٤٬٩٠٠">الاقتصادية</button>
+        <button class="chip" type="button" data-cabin="رجال الأعمال" data-price="١٨٬٧٠٠">رجال الأعمال</button>
+        <button class="chip" type="button" data-cabin="الأولى" data-price="٣١٬٤٠٠">الأولى</button>
+      </div>
+
+      <div class="booking__foot reveal">
+        <div class="stepper" role="group" aria-label="عدد المسافرين">
+          <button type="button" id="minus" aria-label="أقل">−</button>
+          <span><b id="pax">١</b> مسافر</span>
+          <button type="button" id="plus" aria-label="أكتر">+</button>
+        </div>
+        <p class="price"><span class="dim">من</span> <b id="price">٤٬٩٠٠</b> <span class="dim">ج.م</span></p>
+        <a class="btn btn--red" href="#seatmap">كمّل الحجز</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--seatmap" id="seatmap" data-scene>
+    <div class="scene__inner seatmap__inner">
+      <div class="seatmap__head">
+        <div>
+          <p class="eyebrow reveal">الخطوة ٢</p>
+          <h2 class="display display--md reveal">اختار كرسيك.</h2>
+          <p class="sub reveal">SM 137 <span class="dot">·</span> القاهرة → فينيسيا <span class="dot">·</span> <span id="cabinName">الاقتصادية</span></p>
+        </div>
+        <ul class="legend reveal">
+          <li><i class="seat-dot"></i>متاح</li>
+          <li><i class="seat-dot seat-dot--taken"></i>محجوز</li>
+          <li><i class="seat-dot seat-dot--on"></i>اختيارك</li>
+        </ul>
+      </div>
+
+      <div class="seatmap__grid" id="seatGrid" role="group" aria-label="خريطة الكراسي"></div>
+
+      <div class="seatcard reveal">
+        <div>
+          <p class="seatcard__seat" id="seatCode">٢٧A</p>
+          <p class="seatcard__note" id="seatNote">جنب الشباك · مساحة للرجلين</p>
+        </div>
+        <div class="seatcard__end">
+          <p class="dim mono">الاختيار مجاني</p>
+          <a class="btn btn--red" href="#welcome">اقعد هنا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--welcome" id="welcome" data-scene>
+    <div class="scene__bg"><img src="img/crew.jpg" alt="مضيفة من طاقم سما بترحّب بالركاب على باب الطيارة" width="900" height="1200"></div>
+    <div class="scene__inner welcome__inner">
+      <p class="eyebrow reveal">SM 137 <span class="dot">·</span> القاهرة → فينيسيا</p>
+      <h2 class="display display--lg reveal">أهلاً بيك<br>على الطيارة.</h2>
+      <p class="quote reveal">«صباح الخير، ونوّرت الطيارة. أنا ليلى — تحب أوريك كرسيك؟»</p>
+      <div class="cta-row reveal">
+        <a class="btn btn--red" href="#yourseat">وريني كرسيي ←</a>
+        <a class="btn btn--ghost" href="#cabins">خد لفة الأول</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--yourseat" id="yourseat" data-scene>
+    <div class="scene__bg"><img src="img/aisle.jpg" alt="ممر الدرجة الاقتصادية في طيارة سما" width="1400" height="788"></div>
+    <div class="scene__inner yourseat__inner">
+      <div class="notecard reveal">
+        <p class="notecard__seat">٢٧A</p>
+        <p class="notecard__title">أهلاً بيك في ٢٧A.</p>
+        <p class="notecard__body">أحلى نور الصبح على الطيارة كله عندك.</p>
+        <div class="cta-row">
+          <a class="btn btn--red btn--sm" href="#yourview">اقعد</a>
+          <a class="btn btn--ghost btn--sm" href="#seatmap">كرسي تاني</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--yourview" id="yourview" data-scene>
+    <div class="scene__inner yourview__inner">
+      <div class="yourview__text">
+        <p class="eyebrow reveal">٢٧A</p>
+        <h2 class="display display--md reveal">منظرك، وشاشتك،<br>وشنطتك.</h2>
+        <ul class="tags reveal">
+          <li>منظرك</li>
+          <li>شاشتك</li>
+          <li>شنطة ٢٥ كيلو</li>
+        </ul>
+      </div>
+
+      <div class="ife reveal">
+        <div class="ife__window"><img src="img/sky.jpg" alt="" width="1600" height="900"></div>
+        <div class="ife__screen">
+          <p class="ife__eyebrow">على شاشتك</p>
+          <p class="ife__title">رتّب فيلم</p>
+          <ul class="films">
+            <li><span>ليلة في روما</span><em>هوليوود</em><b>١س ٥٨د</b></li>
+            <li><span>الطريق الطويل للبيت</span><em>بوليوود</em><b>٢س ١٢د</b></li>
+            <li><span>أغاني الصحرا</span><em>عربي</em><b>١س ٤٤د</b></li>
+            <li><span>حكايات مطبخ</span><em>وثائقي</em><b>٥٢د</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--cabins" id="cabins" data-scene>
+    <div class="scene__inner">
+      <p class="eyebrow reveal">امشي في الطيارة</p>
+      <h2 class="display display--md reveal">تلات درجات.<br>رحلة واحدة.</h2>
+    </div>
+    <div class="cabins">
+      <article class="cabin reveal">
+        <img src="img/aisle.jpg" alt="الدرجة الاقتصادية" width="1400" height="788">
+        <div class="cabin__body">
+          <p class="cabin__kicker">الاقتصادية</p>
+          <h3>صف ٣-٤-٣</h3>
+          <p>شنطة ٢٥ كيلو، شاشة ١٣ بوصة، وممرين وسط الطيارة.</p>
+        </div>
+      </article>
+      <article class="cabin reveal">
+        <img src="img/business.jpg" alt="درجة رجال الأعمال" width="1400" height="788">
+        <div class="cabin__body">
+          <p class="cabin__kicker">رجال الأعمال</p>
+          <h3>سويت بباب</h3>
+          <p>كرسي بيتفرد سرير، وباب بيتقفل عليك، وشنطة ٤٠ كيلو.</p>
+        </div>
+      </article>
+      <article class="cabin reveal">
+        <img src="img/suite.jpg" alt="الدرجة الأولى" width="1400" height="788">
+        <div class="cabin__body">
+          <p class="cabin__kicker">الأولى</p>
+          <h3>سويت بشباك</h3>
+          <p>شباكين، وتخت، ودش خاص، وحد يجهّزلك السرير.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="scene scene--booked" id="booked" data-scene>
+    <div class="scene__inner booked__inner">
+      <div class="booked__text">
+        <p class="eyebrow reveal">مدفوع <span class="dot">·</span> حجز SM 137</p>
+        <h2 class="display display--xl reveal">إنت<br>محجوز.</h2>
+        <p class="sub reveal">SM 137 <span class="dot">·</span> <span id="bookedDate">٢٠ ديسمبر</span> <span class="dot">·</span> كرسي <span id="bookedSeat">٢٧A</span></p>
+        <div class="cta-row reveal">
+          <a class="btn btn--cream" href="#finale">أضف للمحفظة</a>
+          <a class="btn btn--ghost" href="#booking">إدارة الحجز</a>
+        </div>
+      </div>
+
+      <div class="pass reveal" aria-label="بطاقة الصعود">
+        <div class="pass__main">
+          <p class="pass__airline">سما <span>للطيران</span></p>
+          <div class="pass__grid">
+            <div><span>المسافر</span><b>عبدالرحمن ح.</b></div>
+            <div><span>من</span><b>CAI القاهرة</b></div>
+            <div><span>إلى</span><b>VCE فينيسيا</b></div>
+            <div><span>الرحلة</span><b>SM 137</b></div>
+            <div><span>التاريخ</span><b id="passDate">٢٠ ديسمبر</b></div>
+            <div><span>الكرسي</span><b id="passSeat">٢٧A</b></div>
+            <div><span>البوابة</span><b>B4</b></div>
+            <div><span>الصعود</span><b>١٠:٤٠</b></div>
+          </div>
+          <div class="pass__bar" aria-hidden="true"></div>
+          <p class="pass__note mono">SM 137 · 20 DEC · 27A · B4</p>
+        </div>
+        <div class="pass__stub">
+          <p class="mono">SM 137</p>
+          <p class="pass__stub-seat" id="stubSeat">٢٧A</p>
+          <p class="mono">B4</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--descent" id="descent" data-scene>
+    <div class="scene__bg scene__bg--coast"><img src="img/coast.jpg" alt="ساحل إيطالي من الشباك وقت الهبوط" width="1600" height="900"></div>
+    <div class="scene__inner">
+      <p class="eyebrow reveal">SM 137 <span class="dot">·</span> بدأنا الهبوط</p>
+      <h2 class="display display--xl reveal">صباح الخير<br>يا إيطاليا.</h2>
+    </div>
+  </section>
+
+  <section class="scene scene--finale" id="finale" data-scene>
+    <div class="scene__bg"><img src="img/coast.jpg" alt="" width="1600" height="900"></div>
+    <div class="scene__inner finale__inner">
+      <p class="eyebrow reveal">الوجهة <span class="dot">·</span> فينيسيا، إيطاليا</p>
+      <h2 class="display display--lg reveal">عيش تجربة<br>جديدة</h2>
+      <p class="lede reveal">إيطاليا مستنياك.<br>الشباك لسه مفتوح.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn--red" href="#booking">احجز رحلة</a>
+        <a class="btn btn--ghost" href="#hero">ابدأ من الأول</a>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div class="foot__cols">
+        <div>
+          <p class="foot__head">احجز</p>
+          <a href="#booking">رحلات</a>
+          <a href="#cabins">درجات وأسعار</a>
+          <a href="#seatmap">اختار كرسي</a>
+        </div>
+        <div>
+          <p class="foot__head">إدارة</p>
+          <a href="#booked">حجزي</a>
+        </div>
+        <div>
+          <p class="foot__head">التجربة</p>
+          <a href="#flypast">الإيرباص A380</a>
+          <a href="#cabins">الدرجات</a>
+        </div>
+        <div>
+          <p class="foot__head">الرحلة</p>
+          <a href="#hero">ابدأ من الأول</a>
+          <a href="#booking">احجز رحلة</a>
+        </div>
+        <form class="foot__signup" onsubmit="return false">
+          <p class="foot__head">أسعار على بريدك</p>
+          <div class="foot__field">
+            <input type="email" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني">
+            <button class="btn btn--cream btn--sm" type="submit">سجّل</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="foot__bar">
+        <p class="mono">الوجهة: فينيسيا، إيطاليا <span class="dot">·</span> ٢٥° صحو <span class="dot">·</span> ٤:٢٠ م</p>
+        <p class="mono dim">كله زي ما هو في الهوا</p>
+      </div>
+
+      <div class="foot__meta">
+        <p>سما للطيران — مشروع تصميم تجريبي، مش شركة حقيقية.</p>
+        <div class="foot__links">
+          <a class="btn btn--ghost btn--sm" href="https://github.com/hamouda-10/sama-airways" target="_blank" rel="noopener">السورس كود على جيت هاب</a>
+          <a class="btn btn--red btn--sm" href="https://hamouda-10.github.io/sama-airways/" target="_blank" rel="noopener">لينك الموقع</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
